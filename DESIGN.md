@@ -25,7 +25,7 @@ reference:
     - "markdown-document"
     - "local-commit-popover"
     - "pull-request-popover"
-    - "account-menu"
+    - "pi-runtime-menu"
     - "settings-general"
     - "skills-management"
 colors:
@@ -205,8 +205,8 @@ dimensions:
   toggle-width: "34px"
   toggle-height: "22px"
   toggle-knob: "18px"
-  account-menu-width: "304px"
-  account-menu-height: "392px"
+  pi-runtime-menu-width: "304px"
+  pi-runtime-menu-height: "392px"
   commit-popover-width: "456px"
   local-commit-popover-height: "312px"
   pr-popover-height: "346px"
@@ -242,7 +242,7 @@ shadows:
   window: "0 24px 80px rgba(0,0,0,0.48)"
   composer: "0 10px 30px rgba(0,0,0,0.22)"
   popover: "0 14px 42px rgba(0,0,0,0.34), 0 2px 8px rgba(0,0,0,0.20)"
-  account-menu: "0 16px 44px rgba(0,0,0,0.36)"
+  pi-runtime-menu: "0 16px 44px rgba(0,0,0,0.36)"
 zIndex:
   canvas: 0
   composer: 20
@@ -537,7 +537,7 @@ The chat content uses 16px side insets and fills approximately 620px. The diff c
 
 ### 7.1 Global navigation
 
-The first group contains New chat, Search, Scheduled, and Plugins.
+The first group contains New session, Search, and Extensions. Archived is a separate global destination. Do not include Scheduled unless scheduling becomes an explicitly approved product capability.
 
 - Rows are 34px high.
 - Content begins after the traffic-light-safe top region.
@@ -546,18 +546,18 @@ The first group contains New chat, Search, Scheduled, and Plugins.
 - Hover uses a very small lightening of the sidebar, not lavender.
 - No row separators.
 
-### 7.2 Projects and nested tasks
+### 7.2 Projects and nested sessions
 
 - Section headings such as “Projects” use 12px caption text with low opacity.
 - Project rows use the same 34px pitch as global navigation.
-- Nested task titles align at approximately the global label x-position rather than adding a deep tree indent.
+- Nested session titles align at approximately the global label x-position rather than adding a deep tree indent.
 - Relative age aligns right with an 8px inset.
-- Long task names truncate; row height never grows.
+- Long session names truncate; row height never grows.
 - “Show more” is text-only and muted.
 
 ### 7.3 Hover preview
 
-The task preview shown beside the sidebar is approximately 242px wide and 94px high in the reference state.
+The session preview shown beside the sidebar is approximately 242px wide and 94px high in the reference state.
 
 - Anchor it 4–8px to the right of the sidebar edge.
 - Background: `#2D2D3F`.
@@ -566,18 +566,19 @@ The task preview shown beside the sidebar is approximately 242px wide and 94px h
 - No arrow pointer.
 - Open with 90–120ms opacity plus 4px translation.
 
-### 7.4 Account footer
+### 7.4 Pi runtime footer
 
 - Footer height: 66px.
-- Avatar: 28px visual size.
-- User name: 13px medium.
-- Plan: 12px muted.
+- Pi/Noujiro mark: 28px visual size.
+- Primary runtime label: 13px medium.
+- Actual Pi version and compatibility status: 12px muted.
+- Content may flex with real runtime state, but it must preserve the reference geometry and density.
 - Update pill: approximately 60 × 24px, lavender fill, dark inverse text.
 - Keep the footer pinned to the bottom; project scrolling ends above it.
 
-### 7.5 Account menu
+### 7.5 Pi runtime menu
 
-The account menu is not a small 240px dropdown. It spans the usable sidebar width.
+The Pi runtime menu is not a small 240px dropdown. It spans the usable sidebar width and adapts its rows to actual Pi/provider/session state without inventing account or billing data.
 
 - Width: 304px.
 - Height in the captured state: approximately 392px.
@@ -588,7 +589,7 @@ The account menu is not a small 240px dropdown. It spans the usable sidebar widt
   `rgba(30,30,46,0.76)` plus `backdrop-filter: blur(24px) saturate(110%)`.
 - Menu rows are approximately 32px high.
 - Section separators are faint.
-- Usage values and dates align right.
+- Runtime values, versions, and usage figures align right.
 - Do not open a full-screen modal or a generic browser menu.
 
 ## 8. Chat and agent timeline
@@ -859,7 +860,7 @@ The settings view keeps the same 324px sidebar and 1px divider. The content colu
 - Active row: 308 × 34px, `#4C505A`.
 - Section labels use 12px muted text.
 - Update pill remains pinned at the bottom.
-- No account footer avatar is shown in the settings reference.
+- No Pi runtime footer identity is shown in the settings reference.
 
 ### 13.3 Work mode cards
 
@@ -903,12 +904,12 @@ The settings view keeps the same 324px sidebar and 1px divider. The content colu
 - Transition: 140ms.
 - No glow.
 
-## 14. Skills and plugin management
+## 14. Extensions and resource management
 
 ### 14.1 Page layout
 
 - Same 324px sidebar.
-- 50px topbar with breadcrumb “Plugins › Manage”.
+- 50px topbar with breadcrumb “Extensions › Manage”.
 - Main management column: approximately 780px.
 - Category row and list share the same left/right bounds.
 - Search field: approximately 244 × 32px, aligned to the right.
@@ -1008,9 +1009,9 @@ Shadows are limited to:
 
 - The outer app window.
 - The floating composer.
-- Environment, commit, PR, hover-preview, and account popovers.
+- Environment, commit, PR, hover-preview, and Pi runtime popovers.
 
-The account menu alone uses noticeable translucency and backdrop blur. The environment and commit/PR panels should read as mostly solid `#2E2F40` surfaces.
+The Pi runtime menu alone uses noticeable translucency and backdrop blur. The environment and commit/PR panels should read as mostly solid `#2E2F40` surfaces.
 
 No gradients are allowed except unavoidable antialiasing or a deliberately specified translucent overlay. Do not add decorative glows.
 
@@ -1173,9 +1174,9 @@ A build is visually acceptable only when all applicable statements are true.
 
 - Rows are 34px with 8px side inset.
 - Active row is `#4C505A`.
-- Account footer is pinned.
+- Pi runtime footer is pinned.
 - Update pill is lavender.
-- Account menu spans 304px and uses dark translucency.
+- Pi runtime menu spans 304px and uses dark translucency.
 
 ### Chat
 
@@ -1218,7 +1219,7 @@ Reject the implementation when any of the following appear:
 - A 304px sidebar.
 - A 760px single-chat composer.
 - A 260px terminal.
-- A 240px account menu.
+- A 240px Pi runtime menu.
 - A 380px commit popover.
 - Large message bubbles.
 - Bright blue focus rings.
